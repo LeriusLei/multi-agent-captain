@@ -1,4 +1,5 @@
-import { summarize, describe } from "./activity.js";
+import { createHmac, randomBytes } from "node:crypto";
+import { summarize, describe, mask } from "./activity.js";
 export const name = "multiagent-captain";
 export const inject = ["connection", "sessionQuery"];
 const path = "/api/multiagent-captain/status";
@@ -152,6 +153,16 @@ export function projectsFor(rows, workspaces) {
       row.projectTitle = project.title.trim().slice(0, 100);
   }
 }
+// Keep distinct folders separate without forwarding absolute working directories.
+const salt = randomBytes(32);
+export function privateProjects(rows) {
+  for (const row of rows) {
+    const path = row.project || "";
+    const base = value => value.split(/[\\/]/).filter(Boolean).pop() || "";
+    row.projectTitle = mask(base(row.projectTitle || path)).slice(0, 100);
+    row.project = path ? createHmac("sha256",salt).update(path).digest("hex").slice(0,20) : "";
+  }
+}
 export function apply(ctx) {
   const reader = createReader(ctx.sessionQuery);
   ctx.on("session/event", (session) => reader.dirty(session.id));
@@ -183,6 +194,7 @@ export function apply(ctx) {
           } catch {
             /* Workspace metadata is optional. */
           }
+          privateProjects(data.rows);
           return reply(data);
         } catch {
           return reply({ error: "sessions-unavailable" }, 503);

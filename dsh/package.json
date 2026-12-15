@@ -1,7 +1,7 @@
 {
   "name": "multiagent-captain",
-  "version": "0.3.1",
-  "description": "多智能体洞察 · Live agent workflows, projects and conversation history for DeepSeek Harness",
+  "version": "0.4.0",
+  "description": "多智能体洞察 · 按项目和对话跟踪智能体委派，定位等待确认的任务，查看协作图与时间线。",
   "license": "Apache-2.0",
   "private": true,
   "icon": "icon.svg",

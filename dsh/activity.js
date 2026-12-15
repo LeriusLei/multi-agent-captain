@@ -1,8 +1,12 @@
 // Work only with the session's own suffix. Never forward messages, tool
 // arguments, paths from tool results, prompts or raw provider responses.
+export const mask = (value) => String(value ?? "")
+  .replace(/\b(?:sk-[\w-]{12,}|gh[pousr]_[\w-]{12,}|github_pat_[\w-]{12,}|AKIA[A-Z0-9]{16})/gi, "[redacted]")
+  .replace(/\b(?:bearer\s+[\w./+=-]{6,}|(?:api[_-]?key|password|access[_-]?token|secret|authorization)["']?\s*[:=]\s*["']?(?:bearer\s+)?[^\s"'&,}]+)/gi, "[redacted]")
+  .replace(/(?:[a-z]:[\\/](?:Users|Documents and Settings)[\\/]|\/(?:home|Users)\/)[^\s/\\]+/gi, "~");
 const label = (value) =>
   typeof value === "string"
-    ? value
+    ? mask(value)
         .replace(/[\x00-\x1f]+/g, " ")
         .trim()
         .slice(0, 100)

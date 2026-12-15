@@ -1,7 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { summarize, describe } from "../dsh/activity.js";
-import { apply, createReader, projectsFor } from "../dsh/index.js";
+import {
+  apply,
+  createReader,
+  projectsFor,
+  privateProjects,
+} from "../dsh/index.js";
 
 const session = (id, parentSession, origin, live = false) => ({
   header: { id, createdAt: 1, cwd: "/work/" + id, parentSession, origin },
@@ -196,4 +201,23 @@ test("Plugin endpoint validates requests and never discloses backend exceptions"
   assert.equal(response.status, 503);
   assert.equal(response.headers.get("cache-control"), "no-store");
   assert.equal((await response.text()).includes("private"), false);
+});
+
+test("Project labels omit ancestors and secrets without merging same-name folders", () => {
+  const rows = [
+    { project: "/private/a/app" },
+    { project: "/private/b/app" },
+    { project: "/private/a/app" },
+  ];
+  privateProjects(rows);
+  assert.ok(rows.every((r) => r.projectTitle === "app"));
+  assert.notEqual(rows[0].project, rows[1].project);
+  assert.equal(rows[0].project, rows[2].project);
+  assert.ok(!JSON.stringify(rows).includes("private"));
+  const result = run([
+    event("session/title", {
+      title: "Deploy password=exampleCredential /home/owner/app",
+    }),
+  ]);
+  assert.ok(!/exampleCredential|owner/.test(result.title));
 });

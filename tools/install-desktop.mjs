@@ -99,9 +99,9 @@ if (process.argv[3] === "--verify") {
       );
       assert(
         installed.name === name &&
-          installed.version === "0.3.0" &&
-          descriptor.version === "0.3.1",
-        "Only the 0.3.0 to 0.3.1 upgrade is supported",
+          ["0.3.0", "0.3.1"].includes(installed.version) &&
+          descriptor.version === "0.4.0",
+        "Upgrade from 0.3.0 or 0.3.1 only",
       );
     } else
       assert(

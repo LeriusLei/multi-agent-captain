@@ -142,7 +142,6 @@ window.__ModuleLoader__.load({
         hour: "2-digit",
         minute: "2-digit",
       });
-    const tail = (s) => s?.split(/[\\/]/).filter(Boolean).at(-1) || s;
     const div = (cls, ...items) =>
       h("div", { className: "mc-" + cls }, ...items);
     const btn = (text, fn, cls = "", attrs = {}) =>
@@ -326,7 +325,7 @@ window.__ModuleLoader__.load({
         projects = group(familiesAll, (f) => f.project);
       const projectName = (s) =>
         projects.get(s)?.[0]?.root.projectTitle ||
-        tail(s) ||
+
         t("未记录项目", "Unknown project");
       const familyName = (f) =>
         f.root.title || f.root.name || t("对话 ", "Chat ") + f.id.slice(0, 8);
@@ -825,7 +824,6 @@ window.__ModuleLoader__.load({
             (!term ||
               [
                 familyName(f),
-                f.project,
                 projectName(f.project),
                 ...f.agents.map((r) => r.name),
               ].some((s) => s?.toLowerCase().includes(term))),
@@ -904,7 +902,7 @@ window.__ModuleLoader__.load({
                           clip(projectName(folder), "strong"),
                           running ? state("running") : small("›"),
                         ),
-                        clip(folder || "—", "small"),
+                        small(items.reduce((sum,f) => sum + f.agents.length, 0) + t(" 个智能体", " agents")),
                         div(
                           "between",
                           small(items.length + t(" 个对话", " chats")),
@@ -913,7 +911,7 @@ window.__ModuleLoader__.load({
                       ],
                       () => visit(folder),
                       "project",
-                      { key: folder, title: folder },
+                      { key: folder, title: projectName(folder) },
                     );
                   }),
                 )

@@ -17,14 +17,14 @@
 ## 数据从哪里来
 
 - 打开面板自动读取当前 DSH 配置中宿主可见的会话，优先处理当前会话和活动记录。首次加载会显示进度。面板可见时约每 2.2 秒更新，目录缓存约 3.5 秒。窗口隐藏时暂停轮询，已排队的读取可能短暂继续。再次打开会补读新增记录。
-- 项目优先采用宿主工作区的路径和名称，缺失时使用根对话的工作目录。重名项目用路径区分。对话数按根会话统计，智能体数按会话实例统计，同一角色可以出现多次。
+- 项目优先采用宿主工作区的路径和名称，缺失时使用根对话的工作目录。发送到面板时只保留文件夹名或项目名称，路径以临时标识替代。重名项目用路径区分。对话数按根会话统计，智能体数按会话实例统计，同一角色可以出现多次。
 - 箭头表示已记录的父子委派，虚线表示子任务正在运行或待确认。普通分支不会仅因共享历史而计入委派。没有子任务时只有一个节点。团队消息、先后顺序和时间重叠都不能单独证明任务依赖。
 - 状态依据宿主是否仍持有该会话及最近一轮的事件判定。旧记录缺少结束标记时显示“缺少结束记录”。工具报错可能已恢复。图中步骤为开始的步骤数。Token 只累计有用量的回复，排除可识别的继承历史。缺失不补零。
 - 插件只读，不请求模型。摘要缓存在宿主进程内，会话标题、目录、工具名等信息可能敏感。仅供可信的单用户配置使用。详见 [隐私边界](../README.md)。
 
 ## 安装和验证
 
-从 0.3.0 升级到 0.3.1 时，在首次调用的 `$profileRoot` 后加 `--upgrade`。同一版本无需重复安装。等进行中的工作结束，从托盘完全退出 DSH Desktop，再重新打开。若看不到入口，确认打开的是同一桌面配置。独立网页演示只显示示例或手动导入的数据。
+从 0.3.0 或 0.3.1 升级到 0.4.0 时，在首次调用的 `$profileRoot` 后加 `--upgrade`。同一版本无需重复安装。等进行中的工作结束，从托盘完全退出 DSH Desktop，再重新打开。若看不到入口，确认打开的是同一桌面配置。独立网页演示只显示示例或手动导入的数据。
 
 以下脚本面向 **Windows DSH Desktop 0.12.0**，依赖该版本随附的安装器。只在可信的源码根目录运行，使用已有的桌面配置。脚本从本地 `dsh/` 安装，保留原插件并将配置备份到 `harness/multiagent-captain-backups/`。已装同一版本时校验文件，遇到冲突会停止。其他版本需先重新核对宿主接口。
 
@@ -49,3 +49,11 @@ try {
 Use a separate profile with synthetic sessions. Confirm that the sidebar opens an overview and that **Agents** opens the selected chat. Check two projects with a solo chat and a lead delegating to two children, including a grandchild. Append a step while the panel is visible and verify that the selected node updates without navigation. Test the chat filter, project breadcrumbs, both languages, refresh, zoom, timeline and expandable usage. Confirm the solo chat has no fabricated connections. Use `node --test tests/captain.test.mjs` for the offline contract tests.
 
 The Windows installation helper above targets Desktop 0.12.0. Quit and reopen the desktop after work finishes. The local plugin reads the active profile through DSH's session APIs. The in-memory summary is visible to clients of that profile.
+
+## English
+
+Extract the ZIP and open PowerShell in the extracted folder containing `tools` and `dsh`. Wait until all DSH tasks have finished, then fully quit Desktop from the tray. Run the PowerShell block above and paste the full path to your installed `DSH Desktop.exe` when prompted. The helper uses the bundled Windows Desktop 0.12.0 installer and backs up the profile configuration locally. Keep those backups private.
+
+For an upgrade from 0.3.0 or 0.3.1, append `--upgrade` to the first installer call. The second call checks that the active bundle matches the files. Reopen Desktop. Select the sidebar entry to filter projects and open a conversation. Select a graph node for its activity and use the top-right button to switch languages.
+
+Run `node --test tests/captain.test.mjs` with Node 22 or later to check the reader, grouping, data minimization and error handling.

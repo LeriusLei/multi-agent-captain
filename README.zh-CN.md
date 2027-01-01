@@ -26,6 +26,18 @@
 
 ## 安装
 
+### DeepSeek Harness Web
+
+在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 的「插件 → 实验性插件」开启「自定义插件索引」，在「发现 → 添加索引源」粘贴以下地址。此索引由 LeriusLei 维护，包含四款社区插件。
+
+```text
+https://raw.githubusercontent.com/LeriusLei/dsh-readmate/main/docs/harness-plugins.json
+```
+
+选择「多智能体洞察」并确认安装。索引直接指向仓库内的 `dsh/` 子包。安装后从左侧栏打开总览。
+
+### 第三方 DSH Desktop
+
 1. 下载 [桌面版 ZIP](https://github.com/LeriusLei/multi-agent-captain/releases/download/v0.4.0/multi-agent-captain-0.4.0.zip) 并解压。
 2. 按[安装与升级指南](docs/DSH.md)完成安装。Windows 桌面版 0.12.0 已验证。
 3. 完全退出 DSH 并重开。点击左侧「多智能体洞察」，或打开对话中的「多智能体」。

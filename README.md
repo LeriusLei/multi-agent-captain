@@ -26,6 +26,18 @@ Switch to **Timeline** to compare activity windows. Select a row to inspect the 
 
 ## Install
 
+### DeepSeek Harness Web
+
+In **Plugins**, enable **Custom plugin index** under experimental plugins. Open **Discover** and add this community index maintained by LeriusLei.
+
+```text
+https://raw.githubusercontent.com/LeriusLei/dsh-readmate/main/docs/harness-plugins.json
+```
+
+Select **Multi-Agent Insights**, confirm the installation and open it in the sidebar. The index points to the `dsh/` package in this repository.
+
+### Third-party DSH Desktop
+
 1. Download the [Desktop ZIP](https://github.com/LeriusLei/multi-agent-captain/releases/download/v0.4.0/multi-agent-captain-0.4.0.zip) and extract it. The [plugin tarball](https://github.com/LeriusLei/multi-agent-captain/releases/download/v0.4.0/multiagent-captain-0.4.0.tgz) contains the standalone DSH bundle.
 2. Follow the [Windows Desktop guide](docs/DSH.md#english). Tested with DSH Desktop 0.12.0.
 3. Fully quit DSH after active work finishes. Reopen it and choose **Multi-Agent Insights** in the sidebar or **Agents** in a chat.
